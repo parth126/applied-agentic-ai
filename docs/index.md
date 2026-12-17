@@ -9,6 +9,10 @@ title: Home
 
 The course trains students to design, build, evaluate and operate agentic systems as they are used in industry: memory, search, planning, reasoning, tools, guardrails, evaluation, multi-agent architectures, and the cost and production concerns of running them. Software development and research are the two verticals that examples are drawn from throughout.
 
+## Course introduction
+
+<video controls playsinline preload="metadata" width="100%" src="{{ '/videos/intro.mp4' | relative_url }}"></video>
+
 - [Lectures](lectures/) has notes and slides for each lecture.
 - [Surveys](surveys/) has the current surveys.
 
