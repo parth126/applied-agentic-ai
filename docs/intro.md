@@ -2,10 +2,9 @@
 title: Course Introduction
 permalink: /intro/
 ---
-# Course Introduction
-
-<video controls playsinline preload="metadata" width="100%" src="{{ '/videos/intro.mp4' | relative_url }}">
-  Your browser can't play this video. <a href="{{ '/videos/intro.mp4' | relative_url }}">Download it instead</a>.
-</video>
-
-[More about the course](../)
+<p class="eyebrow">{{ site.data.course.code }} · {{ site.data.course.title }}</p>
+<h1>Course introduction</h1>
+<div class="video-block" style="margin-top:20px">
+  <video controls playsinline preload="metadata" src="{{ '/videos/intro.mp4' | relative_url }}"></video>
+</div>
+<p style="margin-top:16px"><a href="{{ '/' | relative_url }}">About the course →</a></p>

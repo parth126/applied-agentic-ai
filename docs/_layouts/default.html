@@ -3,22 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <title>{% if page.title and page.title != "Home" %}{{ page.title }} · {% endif %}{{ site.data.course.title }}</title>
+  <meta name="description" content="{{ site.data.course.code }} {{ site.data.course.title }}, {{ site.data.course.institute }}, {{ site.data.course.semester }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
-  <header>
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav>
-      <a href="{{ '/' | relative_url }}">Home</a>
-      <a href="{{ '/intro/' | relative_url }}">Intro</a>
-      <a href="{{ '/lectures/' | relative_url }}">Lectures</a>
-      <a href="{{ '/surveys/' | relative_url }}">Surveys</a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-code">{{ site.data.course.code }}</span> {{ site.data.course.title }}</a>
+      <nav>
+        {% assign nav = "Home|/,Syllabus|/syllabus/,Lectures|/lectures/,Surveys|/surveys/" | split: "," %}
+        {% for item in nav %}{% assign parts = item | split: "|" %}
+        <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+        {% endfor %}
+      </nav>
+    </div>
   </header>
-  <main>
+  <main class="wrap">
     {{ content }}
   </main>
-  <footer>{{ site.description }} · Parth Mehta and Nitin Ramrakhiyani</footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="made-with"><strong>Built the way it teaches.</strong> Nearly everything here, from the course outline and lecture notes to the slides and this website, was prepared agentically, with the instructors directing <a href="https://claude.com/product/claude-code">Claude Code</a> and reviewing what it produced.</p>
+      <p class="meta">{{ site.data.course.code }} · {{ site.data.course.institute }} · {{ site.data.course.semester }} · {% for i in site.data.course.instructors %}{{ i.name }}{% unless forloop.last %} and {% endunless %}{% endfor %}</p>
+    </div>
+  </footer>
 </body>
 </html>

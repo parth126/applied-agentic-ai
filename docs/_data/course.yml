@@ -1,0 +1,181 @@
+code: IT595
+title: Applied Agentic AI
+institute: DAU
+semester: Winter Semester (AY 2026-27)
+category: Technical Elective
+credits: 3-0-2-4
+credits_note: 3 lecture hours and 2 practical hours a week
+instructors:
+  - name: Parth Mehta
+    affiliation: Brandlive
+  - name: Nitin Ramrakhiyani
+    affiliation: TCS Research
+summary: >-
+  How agentic systems are designed, built, evaluated and run in industry. LLMs are treated as a
+  component rather than as the subject: the course covers how agents use memory, search, planning and
+  reasoning, how they handle uncertainty, and how harnesses, tools, guardrails and evaluation make them
+  dependable, before moving on to multi-agent architectures and the cost, latency and production
+  concerns of running them. Software development and research are the two verticals that examples
+  are drawn from throughout.
+prerequisites: Python programming, basic machine learning, working with APIs and JSON, Git, and command-line tools.
+eligibility: Open to MTech (AI) and MSc (Data Science), and to BTech 7th semester students above 8.0 CPI or with instructor approval.
+
+modules:
+  - num: 1
+    title: Foundations
+    lectures: 3
+    topics:
+      - name: LLMs at a high level
+        detail: Context window, sampling, and the intuition for KV caching used later
+      - name: Classic agents
+        detail: Agent, environment, percepts, actions and rationality, through the vacuum-cleaner world
+      - name: What an agent needs
+        detail: Memory, search, planning and reasoning, at a high level
+      - name: The two verticals
+        detail: Software development and research; when an agent is not needed
+  - num: 2
+    title: LLM as an Agent
+    lectures: 2
+    topics:
+      - name: Prompting techniques
+        detail: Zero-shot, few-shot, Chain-of-Thought
+      - name: Structured outputs
+        detail: Schema validation; prompt versioning and regression testing
+  - num: 3
+    title: Agent Capabilities
+    lectures: 10
+    topics:
+      - name: Memory
+        lectures: 2
+        detail: Working, episodic and semantic memory; memory management; context engineering and compression
+      - name: Search and RAG
+        lectures: 3
+        detail: Document ingestion; vector and hybrid search, reranking; query reformulation, multi-hop retrieval; faithfulness and answer relevance
+      - name: Planning
+        lectures: 2
+        detail: Task decomposition, plan-and-execute, replanning
+      - name: Reasoning
+        lectures: 2
+        detail: From Chain-of-Thought to ReAct, interleaving reasoning with actions, when a reasoning trace cannot be trusted; reflection and self-correction (Reflexion), verifying before acting, the cost of more reasoning
+      - name: Uncertainty handling
+        lectures: 1
+        detail: Confidence, abstaining, asking a human
+  - num: 4
+    title: Agentic Frameworks and Design Patterns
+    lectures: 7
+    topics:
+      - name: Harnesses and agent loops
+        lectures: 1
+      - name: Tool calling
+        lectures: 1
+        detail: Tool selection, Model Context Protocol
+      - name: "Design patterns I: workflows"
+        lectures: 1
+        detail: Prompt chaining, routing, parallelization (sectioning and voting), evaluator-optimizer
+      - name: "Design patterns II: single agents"
+        lectures: 1
+        detail: ReAct loop, plan-and-execute, reflection, human-in-the-loop, guardrails and escalation
+      - name: Failure modes and mitigation
+        lectures: 1
+        detail: Loop failures, tool-argument hallucination, context blowup, prompt and tool-output injection; human approval before important actions
+      - name: Evaluation frameworks
+        lectures: 2
+        detail: Trajectory evaluation, LLM-as-judge and its limits, human evaluation design, non-agent baselines
+    note: Each pattern is taught through a common template of intent, structure, when to use it and when not to, cost and latency, characteristic failure, and evaluation, with an example from each vertical.
+  - num: 5
+    title: Agentic Software Development
+    lectures: 4
+    topics:
+      - name: Agentic IDEs
+        lectures: 1
+        detail: Project context files
+      - name: Test-driven development with agents
+        lectures: 1
+      - name: Verifying agent-written code
+        lectures: 1
+        detail: Reviewing and checking what an agent produced
+      - name: "Case study: hand-built vs agent-assisted"
+        lectures: 1
+        detail: Development speed, code quality, and where human judgment remained essential
+  - num: 6
+    title: Multi-Agent Systems
+    lectures: 4
+    topics:
+      - name: Limits of a single agent
+        lectures: 1
+        detail: When multiple agents are justified
+      - name: Multi-agent topologies
+        lectures: 1
+        detail: Compared with network topologies, namely supervisor or orchestrator-workers (star), hierarchical (tree), pipeline (bus), peer network with handoffs (mesh) and blackboard (shared memory); debate and market-based allocation (Contract Net) in brief
+      - name: Communication and coordination
+        lectures: 1
+        detail: Agent communication, shared state, coordination
+      - name: "Case study: a multi-agent research assistant"
+        lectures: 1
+        detail: Including its failures and evaluation
+  - num: 7
+    title: Cost, Latency, SLMs and Quantization
+    lectures: 4
+    topics:
+      - name: The cost, latency and data-residency triangle
+        lectures: 1
+      - name: Caching
+        lectures: 1
+        detail: KV caching, prompt caching, semantic caching
+      - name: Quantization
+        lectures: 1
+        detail: Performance versus efficiency, tested on agent tasks from the verticals
+      - name: Small language models
+        lectures: 1
+        detail: Routing and task-specific classification; when to go small
+  - num: 8
+    title: Production Systems
+    lectures: 3
+    topics:
+      - name: Scale and reliability
+        lectures: 1
+        detail: Retries, fallbacks, rate limiting, cost budgeting
+      - name: Observability
+        lectures: 1
+        detail: Tracing; state management at scale
+      - name: Governance and safety
+        lectures: 1
+        detail: PII handling, leakage risk, red-teaming basics
+
+projects:
+  - num: 1
+    title: Research agent with memory and search
+    modules: Modules 1–3
+    description: A small, focused agent that answers questions over a document set, compared with a non-agent baseline.
+  - num: 2
+    title: Software development agent
+    modules: Modules 4–5
+    description: An agent with at least two tools, guardrails and an evaluation suite, built using test-driven development.
+  - num: 3
+    title: Multi-agent production system
+    modules: Modules 6–8
+    description: Extend a vertical to multiple agents, justify that against the single-agent version, and report cost, latency and quantization results.
+project_deliverables: Evaluation, error analysis, cost and latency results, safety controls, and reproducible code, scaled to the project's scope.
+
+evaluation:
+  - name: Projects and vivas
+    weight: 40
+    detail: Weekly progress tracked through GitHub commits, submitted artifacts and prompt history, and a viva for each project
+  - name: Pop quizzes
+    weight: 20
+    detail: Three or four, unannounced
+  - name: Mid-semester exam
+    weight: 20
+  - name: End-semester exam
+    weight: 20
+evaluation_note: Students are encouraged to use AI coding tools. Each project is evaluated through a viva and the prompt history submitted for it.
+
+textbooks:
+  - title: "Agentic Design Patterns: A Hands-on Guide to Building Intelligent Systems"
+    author: Antonio Gulli
+  - title: "AI Engineering: Building Applications with Foundation Models"
+    author: Chip Huyen
+  - title: "Artificial Intelligence: A Modern Approach"
+    author: Stuart Russell and Peter Norvig
+    note: intelligent agents
+textbooks_note: Primary material is framework documentation and instructor notes. Papers are encouraged where they help a project, but are not required.

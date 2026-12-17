@@ -1,0 +1,83 @@
+---
+title: Syllabus
+permalink: /syllabus/
+---
+{% assign c = site.data.course %}
+{% assign total = 0 %}{% for m in c.modules %}{% assign total = total | plus: m.lectures %}{% endfor %}
+<header class="page-head">
+  <p class="eyebrow">{{ c.code }} · {{ c.title }}</p>
+  <h1>Syllabus</h1>
+  <p class="lead">{{ c.modules | size }} modules over about {{ total }} lectures, with {{ c.projects | size }} projects in the practical hours. Open a module to see its topics.</p>
+  <p class="jump"><a href="#modules">Modules</a><a href="#projects">Projects</a><a href="#evaluation">Evaluation</a><a href="#before-you-start">Prerequisites and books</a></p>
+</header>
+
+<section id="modules">
+  <h2>Modules</h2>
+  {% for m in c.modules %}
+  <details class="item">
+    <summary>
+      <span class="item-title"><span class="eyebrow">Module {{ m.num }}</span><h3>{{ m.title }}</h3></span>
+      <span class="badge">{{ m.lectures }} lecture{% if m.lectures != 1 %}s{% endif %}</span>
+    </summary>
+    <ol class="topics">
+      {% for t in m.topics %}
+      <li>
+        <div class="topic-text"><span class="topic-name">{{ t.name }}</span>{% if t.detail %}<span class="topic-detail">{{ t.detail }}</span>{% endif %}</div>
+        <span class="topic-count">{% if t.lectures %}{{ t.lectures }} lecture{% if t.lectures != 1 %}s{% endif %}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if m.note %}<p class="note">{{ m.note }}</p>{% endif %}
+  </details>
+  {% endfor %}
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p>The practical hours go to three projects instead of separate labs, each covering the ground of two or three labs and running alongside the modules it draws on. Progress is reviewed every week.</p>
+  {% for p in c.projects %}
+  <details class="item">
+    <summary>
+      <span class="item-title"><span class="eyebrow">Project {{ p.num }}</span><h3>{{ p.title }}</h3></span>
+      <span class="badge">{{ p.modules }}</span>
+    </summary>
+    <p class="item-body">{{ p.description }}</p>
+  </details>
+  {% endfor %}
+  <p class="note"><strong>Every project submits:</strong> {{ c.project_deliverables }}</p>
+</section>
+
+<section id="evaluation">
+  <h2>Evaluation</h2>
+  <div class="weights" role="img" aria-label="{% for e in c.evaluation %}{{ e.name }} {{ e.weight }}%{% unless forloop.last %}, {% endunless %}{% endfor %}">
+    {% for e in c.evaluation %}<span class="w w{{ forloop.index }}" style="flex: {{ e.weight }}">{{ e.weight }}%</span>{% endfor %}
+  </div>
+  <ul class="eval">
+    {% for e in c.evaluation %}
+    <li>
+      <span class="swatch w{{ forloop.index }}"></span>
+      <div><span class="eval-name">{{ e.name }}</span>{% if e.detail %}<span class="eval-detail">{{ e.detail }}</span>{% endif %}</div>
+      <span class="eval-weight">{{ e.weight }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="note">{{ c.evaluation_note }}</p>
+</section>
+
+<section id="before-you-start">
+  <h2>Prerequisites and books</h2>
+  <div class="two-col">
+    <div>
+      <h3>Prerequisites</h3>
+      <p>{{ c.prerequisites }}</p>
+      <p class="muted">{{ c.eligibility }}</p>
+    </div>
+    <div>
+      <h3>Textbooks</h3>
+      <ul class="books">
+        {% for b in c.textbooks %}<li><cite>{{ b.title }}</cite><span>{{ b.author }}{% if b.note %} ({{ b.note }}){% endif %}</span></li>{% endfor %}
+      </ul>
+      <p class="muted">{{ c.textbooks_note }}</p>
+    </div>
+  </div>
+</section>
