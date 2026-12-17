@@ -12,3 +12,11 @@ table { border-collapse:collapse; width:100%; display:block; overflow-x:auto; }
 th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
 footer { max-width:960px; margin:32px auto; padding:16px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
 iframe { width:100%; min-height:720px; border:1px solid var(--line); }
+.modules details { border:1px solid var(--line); border-radius:8px; margin:8px 0; padding:0 14px; }
+.modules details[open] { padding-bottom:8px; }
+.modules summary { cursor:pointer; padding:10px 0; font-weight:600; display:flex; gap:10px; align-items:baseline; }
+.modules summary .num { color:var(--accent); min-width:1.2em; }
+.modules summary .count { margin-left:auto; color:var(--muted); font-weight:400; font-size:14px; white-space:nowrap; }
+.modules ul { margin:4px 0; padding-left:20px; }
+.modules li { margin:4px 0; }
+.modules .note { color:var(--muted); font-style:italic; margin:6px 0 0; }
