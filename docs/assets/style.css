@@ -38,7 +38,7 @@ nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-ra
 nav a:hover { color: var(--fg); background: var(--accent-soft); }
 nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
 
-main { padding-top: 40px; padding-bottom: 24px; }
+main.wrap { padding-top: 40px; padding-bottom: 24px; }
 
 /* home */
 .hero { margin-bottom: 28px; }
