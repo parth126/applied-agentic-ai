@@ -11,12 +11,12 @@ instructors:
   - name: Nitin Ramrakhiyani
     affiliation: TCS Research
 summary: >-
-  How agentic systems are designed, built, evaluated and run in industry. LLMs are treated as a
-  component rather than as the subject: the course covers how agents use memory, search, planning and
-  reasoning, how they handle uncertainty, and how harnesses, tools, guardrails and evaluation make them
-  dependable, before moving on to multi-agent architectures and the cost, latency and production
-  concerns of running them. Software development and research are the two verticals that examples
-  are drawn from throughout.
+  This course is about how agentic systems are designed, built, evaluated and run in industry. The LLM
+  is treated as a component, not the subject. You will learn how agents use memory, search, planning
+  and reasoning, and how they handle uncertainty. You will see how harnesses, tools, guardrails and
+  evaluation make them dependable. The course then moves to multi-agent systems, and to the cost,
+  latency and production concerns of running them. Examples throughout come from two areas: software
+  development and research.
 prerequisites: Python programming, basic machine learning, working with APIs and JSON, Git, and command-line tools.
 eligibility: Open to MTech (AI) and MSc (Data Science), and to BTech 7th semester students above 8.0 CPI or with instructor approval.
 
