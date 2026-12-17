@@ -1,0 +1,14 @@
+:root { --fg:#1d1d1f; --muted:#5f6368; --bg:#ffffff; --line:#e3e3e3; --accent:#2f5bd3; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e8e8e8; --muted:#a0a0a0; --bg:#16171a; --line:#2c2d31; --accent:#8fb0ff; } }
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); }
+header { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; justify-content:space-between; padding:16px; border-bottom:1px solid var(--line); max-width:960px; margin:0 auto; }
+.brand { font-weight:700; color:var(--fg); text-decoration:none; }
+nav a { margin-left:16px; color:var(--muted); text-decoration:none; } nav a:first-child { margin-left:0; }
+nav a:hover { color:var(--accent); }
+main { max-width:960px; margin:0 auto; padding:16px; }
+a { color:var(--accent); }
+table { border-collapse:collapse; width:100%; display:block; overflow-x:auto; }
+th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+footer { max-width:960px; margin:32px auto; padding:16px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+iframe { width:100%; min-height:720px; border:1px solid var(--line); }
