@@ -8,8 +8,10 @@ credits_note: 3 lecture hours and 2 practical hours a week
 instructors:
   - name: Parth Mehta
     affiliation: Brandlive
+    linkedin: https://www.linkedin.com/in/parthmehta126/
   - name: Nitin Ramrakhiyani
     affiliation: TCS Research
+    linkedin: https://www.linkedin.com/in/nitin-ramrakhiyani-7b77b1369/
 summary: >-
   This course is about how agentic systems are designed, built, evaluated and run in industry. The LLM
   is treated as a component, not the subject. You will learn how agents use memory, search, planning

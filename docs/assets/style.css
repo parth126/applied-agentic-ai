@@ -43,7 +43,9 @@ main.wrap { padding-top: 40px; padding-bottom: 24px; }
 /* home */
 .hero { margin-bottom: 28px; }
 .instructors { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
-.instructors li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 16px; display: flex; flex-direction: column; }
+.instructors li a { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 16px; display: flex; flex-direction: column; color: var(--fg); text-decoration: none; transition: border-color .15s; }
+.instructors li a:hover { border-color: var(--accent); }
+.instructors .li { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 13px; color: var(--accent); }
 .instructors .name { font-weight: 600; }
 .instructors .aff { color: var(--muted); font-size: 14px; }
 .video-block video { width: 100%; display: block; border-radius: var(--radius); border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; }

@@ -4,8 +4,8 @@
 Credit structure 3-0-2-4 (3 lecture hours and 2 practical hours a week)
 
 **Instructors**
-- Parth Mehta (Brandlive)
-- Nitin Ramrakhiyani (TCS Research)
+- [Parth Mehta](https://www.linkedin.com/in/parthmehta126/) (Brandlive)
+- [Nitin Ramrakhiyani](https://www.linkedin.com/in/nitin-ramrakhiyani-7b77b1369/) (TCS Research)
 
 **Course website:** https://parth126.github.io/applied-agentic-ai/ has lecture notes, slides and surveys.
 
